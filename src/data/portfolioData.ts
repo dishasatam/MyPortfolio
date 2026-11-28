@@ -1,5 +1,8 @@
 import { Project, SkillItem, ExperienceItem, EducationItem, CertificationItem } from '../types';
 
+const baseUrl = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/';
+const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+
 export const personalInfo = {
   name: "Disha Dattaguru Satam",
   shortName: "Disha Satam",
@@ -19,8 +22,8 @@ export const personalInfo = {
   location: "Sindhudurg, Maharashtra, India",
   linkedin: "https://linkedin.com/in/disha-satam",
   github: "https://github.com/dishasatam",
-  resumePath: "/files/Disha_Satam_Resume.pdf",
-  photoPath: "/images/disha-satam.png",
+  resumePath: `${cleanBase}files/Disha_Satam_Resume.pdf`,
+  photoPath: `${cleanBase}images/disha-satam.png`,
   availability: "Available for Internships & Full-Time Opportunities",
   stats: [
     { label: "Independent Projects", value: "5", suffix: "+", desc: "End-to-end built & deployed" },
