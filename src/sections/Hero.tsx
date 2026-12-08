@@ -167,7 +167,7 @@ export const Hero: React.FC<HeroProps> = ({ playClick, playHover }) => {
             >
               <div>
                 <div className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white flex items-center">
-                  5<span className="text-cyber-cyan">+</span>
+                  6<span className="text-cyber-cyan">+</span>
                 </div>
                 <div className="text-xs sm:text-sm font-mono text-slate-300 font-medium mt-0.5">Shipped Projects</div>
               </div>

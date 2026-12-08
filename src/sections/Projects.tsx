@@ -8,7 +8,8 @@ import {
   ShieldAlert,
   HeartPulse,
   Cpu,
-  Palmtree
+  Palmtree,
+  Waves
 } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 import { projectsData } from '../data/portfolioData';
@@ -32,6 +33,8 @@ const getProjectIcon = (name: string) => {
       return <Cpu className="w-5 h-5 text-cyan-400" />;
     case 'Palmtree':
       return <Palmtree className="w-5 h-5 text-emerald-400" />;
+    case 'Waves':
+      return <Waves className="w-5 h-5 text-sky-400" />;
     default:
       return <FolderGit2 className="w-5 h-5 text-purple-400" />;
   }
@@ -60,7 +63,7 @@ export const Projects: React.FC<ProjectsProps> = ({
             Engineered <span className="text-gradient-cyan-violet">Creations</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mt-3 font-normal leading-relaxed">
-            A showcase of five independent applications spanning full-stack e-commerce, mobile safety architecture, healthcare UI, and IoT hardware engineering.
+            A showcase of six independent applications spanning full-stack e-commerce, coastal ocean safety, mobile SOS architecture, healthcare UI, and IoT hardware engineering.
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-cyber-cyan to-electric-violet rounded-full mt-4" />
         </div>

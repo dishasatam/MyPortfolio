@@ -19,6 +19,7 @@ Built with **React, TypeScript, Vite, Tailwind CSS, Three.js, React Three Fiber,
   - **Blood Mitra:** Healthcare Emergency Blood Donor & Request Network
   - **Smart Water Waste Detection:** IoT Microcontroller Overflow Alert System (Arduino UNO, C)
   - **Swargatil Konkan:** Coastal Tourism & Resort Web Portal *(Live Demo & GitHub)*
+  - **Konkan Sagar Suraksha:** Real-Time Rip Current Prediction & Coastal Safety Android App *(Java, Android SDK, SQLite, Open-Meteo API — [GitHub](https://github.com/dishasatam/KonkanSagarSuraksha))*
 - **Professional Milestones & Timeline:** Generative AI & Cloud Computing Virtual Internship (AICTE/BharatCares on AWS) and Award-Nominated PR Leadership.
 - **Academic Credentials:** MCA (Finolex Academy), BCA (Kamala College, Kolhapur), HSC & SSC.
 - **Interactive Extra Features:**
