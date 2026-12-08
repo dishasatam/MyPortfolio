@@ -177,7 +177,8 @@ export const projectsData: Project[] = [
     accentColor: "#06B6D4",
     hasGithub: true,
     githubUrl: "https://github.com/dishasatam",
-    hasLiveDemo: false,
+    hasLiveDemo: true,
+    liveUrl: `${cleanBase}iot-water-demo.html`,
     demoMedia: {
       videoUrl: `${cleanBase}videos/iot-water-demo.mp4`,
       videoPoster: `${cleanBase}images/iot-water/full-setup.jpg`,
