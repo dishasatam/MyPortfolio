@@ -60,16 +60,16 @@ export const About: React.FC<AboutProps> = ({ playHover }) => {
                 <div className="flex items-start gap-2.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-cyber-cyan mt-1.5 shrink-0" />
                   <div>
-                    <span className="font-semibold text-white block">Full-Stack Capability</span>
-                    <span className="text-xs sm:text-sm text-slate-300 leading-normal">Experienced with JavaScript, PHP, MySQL, C#, ASP.NET and .NET MAUI.</span>
+                    <span className="font-semibold text-white block">Full-Stack &amp; Mobile Capability</span>
+                    <span className="text-xs sm:text-sm text-slate-300 leading-normal">Experienced with Flutter, Android SDK, .NET MAUI, JavaScript, PHP, C#, ASP.NET, and MySQL/SQLite.</span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-electric-violet mt-1.5 shrink-0" />
                   <div>
-                    <span className="font-semibold text-white block">Cloud &amp; Applied AI</span>
-                    <span className="text-xs sm:text-sm text-slate-300 leading-normal">Hands-on with AWS cloud deployment, Prompt Engineering, and AI application architectures.</span>
+                    <span className="font-semibold text-white block">AI/ML &amp; Cloud Engineering</span>
+                    <span className="text-xs sm:text-sm text-slate-300 leading-normal">Hands-on with Python, CatBoost, XGBoost, Scikit-learn, AWS Cloud Deployment, and Generative AI.</span>
                   </div>
                 </div>
               </div>

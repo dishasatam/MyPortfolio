@@ -149,13 +149,13 @@ export const Contact: React.FC<ContactProps> = ({ playHover, playClick, playSucc
         <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-cyber-cyan text-xs sm:text-sm font-mono uppercase tracking-widest mb-3">
             <Mail className="w-4 h-4" />
-            <span>Direct Channels</span>
+            <span>Let's Connect</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
-            Have an Idea? <span className="text-gradient-cyan-violet">Let's Build Something Extraordinary.</span>
+            Seeking a 6-Month Internship? <span className="text-gradient-cyan-violet">I Would Love to Connect.</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mt-3 font-normal leading-relaxed">
-            Whether for internship opportunities, project collaborations, or engineering inquiries, feel free to reach out.
+            As a final-year MCA student, I am sincerely looking for a 6-month internship opportunity to apply my full-stack, mobile, and AI skills, learn from experienced teams, and contribute meaningfully. Please feel free to reach out anytime.
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-cyber-cyan to-electric-violet rounded-full mt-4" />
         </div>
@@ -171,8 +171,11 @@ export const Contact: React.FC<ContactProps> = ({ playHover, playClick, playSucc
               <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-1">
                 {personalInfo.name}
               </h3>
-              <p className="text-xs sm:text-sm font-mono text-cyber-cyan uppercase tracking-wider mb-6">
-                Full-Stack Developer | MCA Candidate
+              <p className="text-xs sm:text-sm font-mono text-cyber-cyan uppercase tracking-wider mb-3">
+                Final-Year MCA Student &bull; Seeking 6-Month Internship
+              </p>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                Thank you for taking the time to review my portfolio. I would be grateful for an opportunity to discuss internship openings or collaborate on your upcoming projects.
               </p>
 
               <div className="space-y-3.5">
@@ -341,8 +344,8 @@ export const Contact: React.FC<ContactProps> = ({ playHover, playClick, playSucc
                 <Send className="w-5 h-5 sm:w-6 sm:h-6 text-cyber-cyan" />
                 <span>Send a Direct Message</span>
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 font-mono mb-6">
-                Responses typically dispatched within 24 business hours.
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                I truly appreciate your visit. If you have a 6-month internship opportunity, project discussion, or any feedback to share, please send a note below—I will gladly respond within 24 hours.
               </p>
 
               {status === 'success' ? (
@@ -356,14 +359,14 @@ export const Contact: React.FC<ContactProps> = ({ playHover, playClick, playSucc
                   </div>
                   <div>
                     <h4 className="font-display font-bold text-xl sm:text-2xl text-white">
-                      Message Dispatched to Disha!
+                      Thank You So Much for Reaching Out!
                     </h4>
                     <p className="text-xs sm:text-sm text-cyber-cyan font-mono mt-1 font-semibold">
-                      Direct Target: dishasatam8@gmail.com
+                      Direct Inbox: dishasatam8@gmail.com
                     </p>
                   </div>
                   <p className="text-sm sm:text-base text-slate-200 max-w-md mx-auto leading-relaxed">
-                    Your message has been formatted and directed to Disha's inbox. If your email app didn't open automatically, click the button below to confirm sending.
+                    I sincerely appreciate your message. It has been prepared for Disha&apos;s inbox—if your email app didn&apos;t open automatically, please click below to finish sending.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <button
@@ -433,7 +436,7 @@ export const Contact: React.FC<ContactProps> = ({ playHover, playClick, playSucc
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      placeholder="Opportunity / Collaboration / Project Inquiry"
+                      placeholder="6-Month Internship Opportunity / Collaboration / Inquiry"
                       className="w-full px-4 py-3.5 rounded-xl bg-midnight-950/80 border border-white/10 text-slate-100 text-base focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan transition-colors"
                     />
                   </div>
@@ -448,7 +451,7 @@ export const Contact: React.FC<ContactProps> = ({ playHover, playClick, playSucc
                       value={formData.message}
                       onChange={handleChange}
                       required
-                      placeholder="Tell me about your project, team, or opportunity..."
+                      placeholder="Hello Disha, I would like to connect regarding a 6-month internship or project opportunity..."
                       className="w-full px-4 py-3.5 rounded-xl bg-midnight-950/80 border border-white/10 text-slate-100 text-base focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan transition-colors resize-none"
                     />
                   </div>
@@ -463,12 +466,12 @@ export const Contact: React.FC<ContactProps> = ({ playHover, playClick, playSucc
                       {status === 'submitting' ? (
                         <>
                           <div className="w-5 h-5 border-2 border-midnight-950 border-t-transparent rounded-full animate-spin" />
-                          <span>Transmitting Message...</span>
+                          <span>Sending Your Message...</span>
                         </>
                       ) : (
                         <>
                           <Send className="w-5 h-5" />
-                          <span>Transmit Message Directly</span>
+                          <span>Send Message Kindly</span>
                         </>
                       )}
                     </button>

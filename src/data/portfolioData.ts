@@ -11,9 +11,9 @@ export const personalInfo = {
   subtitle: "I'm Disha Satam — a developer passionate about creating intelligent applications, beautiful interfaces, and technology-driven solutions.",
   roles: [
     "Full-Stack Developer",
-    "MCA Candidate",
+    "Final-Year MCA Student",
+    "Flutter & Android Developer",
     "Cloud & AI Enthusiast",
-    "Creative Web Engineer",
     "Software Engineer"
   ],
   bio: "I'm an MCA student and aspiring Full-Stack Developer with a passion for transforming ideas into practical digital solutions. My interests span full-stack development, mobile applications, cloud computing, artificial intelligence and UI/UX design. I enjoy exploring new technologies, solving real-world problems and building applications that combine functionality with meaningful user experiences.",
@@ -24,7 +24,7 @@ export const personalInfo = {
   github: "https://github.com/dishasatam",
   resumePath: `${cleanBase}files/Disha_Satam_Resume.pdf`,
   photoPath: `${cleanBase}images/disha-satam.png`,
-  availability: "Available for Internships & Full-Time Opportunities",
+  availability: "Final-Year MCA Student • Seeking a 6-Month Internship",
   stats: [
     { label: "Independent Projects", value: "6", suffix: "+", desc: "End-to-end built & deployed" },
     { label: "Master of Computer App.", value: "MCA", suffix: "", desc: "2025–2027 • CGPA 8.07" },
@@ -38,38 +38,42 @@ export const skillsData: SkillItem[] = [
   { name: "HTML5", category: "frontend", featured: true },
   { name: "CSS3", category: "frontend", featured: true },
   { name: "JavaScript", category: "frontend", featured: true },
-  { name: "UI/UX Fundamentals", category: "frontend", featured: true },
+  { name: "UI/UX Design", category: "frontend", featured: true },
   { name: "Responsive Design", category: "frontend" },
   
-  // Backend
+  // Backend & Mobile
+  { name: "Java", category: "backend", featured: true },
+  { name: "Flutter & Dart", category: "backend", featured: true },
+  { name: "Android SDK", category: "backend", featured: true },
   { name: "PHP", category: "backend", featured: true },
   { name: "C#", category: "backend", featured: true },
   { name: "ASP.NET", category: "backend", featured: true },
   { name: ".NET MAUI", category: "backend", featured: true },
+  { name: "Python & C", category: "backend", featured: true },
   { name: "RESTful APIs", category: "backend" },
 
   // Database
   { name: "MySQL", category: "database", featured: true },
-  { name: "Relational Schema Design", category: "database" },
-  { name: "Query Optimization", category: "database" },
+  { name: "SQLite", category: "database", featured: true },
+  { name: "Relational Database Design", category: "database" },
 
   // Cloud & AI
-  { name: "AWS Cloud Deployment", category: "cloud_ai", featured: true },
+  { name: "Machine Learning", category: "cloud_ai", featured: true },
+  { name: "Scikit-learn & CatBoost", category: "cloud_ai", featured: true },
+  { name: "XGBoost, Pandas & NumPy", category: "cloud_ai", featured: true },
+  { name: "AWS (Cloud Deployment)", category: "cloud_ai", featured: true },
   { name: "Generative AI", category: "cloud_ai", featured: true },
   { name: "Prompt Engineering", category: "cloud_ai", featured: true },
   { name: "Google Colab", category: "cloud_ai", featured: true },
-  { name: "Claude AI", category: "cloud_ai" },
-  { name: "API Architecture", category: "cloud_ai", featured: true },
 
   // Tools
+  { name: "Android Studio", category: "tools", featured: true },
   { name: "VS Code", category: "tools", featured: true },
   { name: "Visual Studio", category: "tools", featured: true },
   { name: "Git", category: "tools", featured: true },
   { name: "GitHub", category: "tools", featured: true },
   { name: "Docker", category: "tools", featured: true },
   { name: "Eclipse", category: "tools" },
-  { name: "XAMPP", category: "tools" },
-  { name: "Wireshark", category: "tools" },
 ];
 
 export const skillCategories = [
@@ -128,7 +132,7 @@ export const projectsData: Project[] = [
     gradient: "from-rose-500/20 via-pink-500/10 to-violet-500/20",
     accentColor: "#EC4899",
     hasGithub: true,
-    githubUrl: "https://github.com/dishasatam",
+    githubUrl: "https://github.com/dishasatam/Ranaraghini",
     hasLiveDemo: false,
   },
   {
@@ -153,7 +157,13 @@ export const projectsData: Project[] = [
     accentColor: "#EF4444",
     hasGithub: true,
     githubUrl: "https://github.com/dishasatam",
-    hasLiveDemo: false,
+    hasLiveDemo: true,
+    liveUrl: `${cleanBase}blood-mitra-demo.html`,
+    demoMedia: {
+      videoUrl: `${cleanBase}videos/blood-mitra-demo.mp4`,
+      videoPoster: `${cleanBase}images/blood-mitra-poster.jpg`,
+      videoCaption: "Muted Blood Mitra mobile UI prototype walkthrough demonstrating login, donor lookup, blood-group selection, and emergency request flow."
+    }
   },
   {
     id: "smart-water-detection",
@@ -228,20 +238,20 @@ export const projectsData: Project[] = [
     id: "konkan-sagar-suraksha",
     number: "06",
     title: "KONKAN SAGAR SURAKSHA",
-    subtitle: "Real-Time Rip Current Prediction & Coastal Safety System",
+    subtitle: "AI Rip-Current Prediction & Coastal Safety App",
     category: "Mobile App",
-    description: "An Android application in Java for live rip current risk assessment, Open-Meteo marine telemetry, GPS nearest-beach detection, and emergency SOS dispatch across 137 Konkan monitoring stations.",
-    longDescription: "Built a real-time coastal surveillance and ocean safety Android application in Java covering 137 monitoring stations across Maharashtra's Konkan coastline (Palghar, Raigad, Ratnagiri, and Sindhudurg). Integrates live Open-Meteo marine telemetry to compute wave steepness, wave energy density, rip current velocity, 3-tier safety risk (LOW, MODERATE, HIGH), and +1h/+2h/+3h forecasts. Features persistent on-device SQLite caching, GPS nearest-beach detection, reactive hydrodynamic radar and rip-current anatomy views, configurable danger alerts, and one-tap emergency SOS dispatch (112, 1554, 108).",
-    technologies: ["Java", "Android SDK", "SQLite", "Open-Meteo API", "GPS Location", "Material Design"],
+    description: "An AI-powered Android app comparing 6 ML models on INCOIS marine data (CatBoost: 99.53% accuracy, 100% recall) covering 137 Konkan beaches with 1–3h forecasts, offline SQLite cache, and SOS dialers.",
+    longDescription: "Trained and compared 6 Machine Learning models on INCOIS marine/weather data with anti-leakage time splits where CatBoost achieved 99.53% accuracy, 100% recall, and 93.83% F1-score (1,073 test records). Built the companion Java Android application covering 137 monitoring stations across Palghar, Raigad, Ratnagiri, and Sindhudurg with 1–3h risk forecasts, push alerts, GPS nearest-beach detection, offline SQLite cache, and one-tap SOS dialers (112, 1554, 108).",
+    technologies: ["Java", "Android SDK", "Python", "CatBoost", "XGBoost", "Scikit-learn", "SQLite"],
     features: [
-      "Live Open-Meteo marine & weather telemetry across 137 Konkan coastal stations",
-      "Dynamic calculation of wave steepness, wave energy density, rip velocity & +1h/+2h/+3h forecasts",
+      "Trained & compared 6 ML models on INCOIS marine data (CatBoost: 99.53% accuracy, 100% recall, 93.83% F1)",
+      "Live Open-Meteo marine telemetry across 137 Konkan coastal stations with 1–3h forecasts",
       "Live GPS nearest-beach detection with distance in km & Google Maps directions",
       "Persistent on-device SQLite cache (konkan_sagar_suraksha.db) for offline startup",
-      "Reactive hydrodynamic pulse radar & animated rip-current anatomy views",
+      "Reactive hydrodynamic pulse radar, rip-current anatomy views & configurable push alerts",
       "One-tap SOS lifeline cards (112, 1554, 108) with live GPS pin dispatch & rescue siren"
     ],
-    metrics: "137 Coastal Stations • Java Android SDK + Open-Meteo Telemetry",
+    metrics: "99.53% CatBoost Accuracy • 137 Konkan Coastal Stations",
     iconName: "Waves",
     gradient: "from-sky-500/20 via-blue-600/10 to-cyan-500/20",
     accentColor: "#0EA5E9",
