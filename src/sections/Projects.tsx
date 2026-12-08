@@ -9,7 +9,8 @@ import {
   HeartPulse,
   Cpu,
   Palmtree,
-  Waves
+  Waves,
+  Play
 } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 import { projectsData } from '../data/portfolioData';
@@ -84,16 +85,29 @@ export const Projects: React.FC<ProjectsProps> = ({
               {/* Card Top Visual Canvas */}
               <div className={`relative h-48 sm:h-52 bg-gradient-to-br ${project.gradient} p-5 sm:p-6 flex flex-col justify-between overflow-hidden border-b border-white/10`}>
                 
+                {/* Hardware/Project Preview Image when available */}
+                {project.demoMedia?.videoPoster && (
+                  <>
+                    <img
+                      src={project.demoMedia.videoPoster}
+                      alt={`${project.title} hardware preview`}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-50 group-hover:scale-105 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-midnight-950/90 via-midnight-950/45 to-midnight-950/60" />
+                  </>
+                )}
+
                 {/* Tech Badge & Index */}
                 <div className="flex items-center justify-between z-10">
                   <div className="flex items-center gap-2">
                     <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-midnight-950/90 border border-white/15 text-slate-100">
                       PROJECT {project.number}
                     </span>
-                    {project.hasLiveDemo && (
+                    {(project.hasLiveDemo || project.demoMedia?.videoUrl) && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.3)]">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                        LIVE
+                        LIVE DEMO
                       </span>
                     )}
                   </div>
@@ -183,6 +197,19 @@ export const Projects: React.FC<ProjectsProps> = ({
                         <span>Live Demo</span>
                         <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </a>
+                    )}
+                    {!project.hasLiveDemo && project.demoMedia?.videoUrl && (
+                      <button
+                        onClick={() => {
+                          playClick();
+                          onSelectProject(project);
+                        }}
+                        title="Watch Live Hardware Demo"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyber-cyan text-midnight-950 hover:bg-white hover:shadow-[0_0_20px_rgba(0,245,255,0.4)] transition-all"
+                      >
+                        <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
+                        <span>Live Demo</span>
+                      </button>
                     )}
                   </div>
                 </div>

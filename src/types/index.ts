@@ -1,3 +1,13 @@
+export interface ProjectDemoMedia {
+  videoUrl?: string;
+  videoPoster?: string;
+  videoCaption?: string;
+  images?: {
+    src: string;
+    caption: string;
+  }[];
+}
+
 export interface Project {
   id: string;
   number: string;
@@ -16,6 +26,7 @@ export interface Project {
   githubUrl?: string;
   hasLiveDemo?: boolean;
   liveUrl?: string;
+  demoMedia?: ProjectDemoMedia;
 }
 
 export interface SkillItem {

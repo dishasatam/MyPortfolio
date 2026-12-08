@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, Layers, Cpu } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Layers, Cpu, Video, Image as ImageIcon, VolumeX } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import { Project } from '../types';
 
@@ -11,7 +11,27 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, playClick }) => {
+  const [activeMediaIndex, setActiveMediaIndex] = useState<number>(0); // 0 = video (if present), 1..n = images
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    setActiveMediaIndex(0);
+  }, [project?.id]);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.volume = 0;
+    }
+  }, [activeMediaIndex, project?.id]);
+
   if (!project) return null;
+
+  const hasVideo = Boolean(project.demoMedia?.videoUrl);
+  const images = project.demoMedia?.images || [];
+  const totalMediaCount = (hasVideo ? 1 : 0) + images.length;
+  const showingVideo = hasVideo && activeMediaIndex === 0;
+  const activeImage = showingVideo ? null : images[hasVideo ? activeMediaIndex - 1 : activeMediaIndex];
 
   return (
     <AnimatePresence>
@@ -70,7 +90,108 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, pl
           </div>
 
           {/* Content Body */}
-          <div className="p-5 sm:p-8 space-y-6 max-h-[70vh] overflow-y-auto">
+          <div className="p-5 sm:p-8 space-y-6 max-h-[72vh] overflow-y-auto">
+            {/* Live Hardware Demo / Media Gallery */}
+            {project.demoMedia && totalMediaCount > 0 && (
+              <div className="rounded-2xl bg-midnight-950/90 border border-cyber-cyan/30 p-4 space-y-3.5 shadow-inner">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="text-xs sm:text-sm uppercase font-mono tracking-widest text-cyber-cyan flex items-center gap-2 font-bold">
+                    {showingVideo ? <Video className="w-4 h-4" /> : <ImageIcon className="w-4 h-4" />}
+                    <span>Live Hardware Demo</span>
+                  </h4>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/5 border border-white/10 text-slate-300">
+                    <VolumeX className="w-3.5 h-3.5 text-cyber-cyan" />
+                    <span>Muted Video &bull; Hardware Gallery</span>
+                  </span>
+                </div>
+
+                {/* Main Viewer */}
+                <div className="relative rounded-xl overflow-hidden bg-black/80 border border-white/10 flex items-center justify-center">
+                  {showingVideo && project.demoMedia.videoUrl ? (
+                    <video
+                      ref={videoRef}
+                      src={project.demoMedia.videoUrl}
+                      poster={project.demoMedia.videoPoster}
+                      controls
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      onVolumeChange={(e) => {
+                        e.currentTarget.muted = true;
+                        e.currentTarget.volume = 0;
+                      }}
+                      className="w-full max-h-[380px] object-contain"
+                    />
+                  ) : activeImage ? (
+                    <img
+                      src={activeImage.src}
+                      alt={activeImage.caption}
+                      className="w-full max-h-[380px] object-contain"
+                    />
+                  ) : null}
+                </div>
+
+                {/* Caption */}
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {showingVideo
+                    ? project.demoMedia.videoCaption
+                    : activeImage?.caption}
+                </p>
+
+                {/* Media Selector Thumbnails */}
+                {totalMediaCount > 1 && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {hasVideo && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playClick?.();
+                          setActiveMediaIndex(0);
+                        }}
+                        className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-mono font-semibold border transition-all ${
+                          activeMediaIndex === 0
+                            ? 'bg-cyber-cyan/20 border-cyber-cyan text-cyber-cyan'
+                            : 'bg-midnight-900 border-white/10 text-slate-300 hover:border-white/30'
+                        }`}
+                      >
+                        <Video className="w-3.5 h-3.5" />
+                        <span>Demo Video (Muted)</span>
+                      </button>
+                    )}
+
+                    {images.map((img, idx) => {
+                      const targetIndex = hasVideo ? idx + 1 : idx;
+                      const isSelected = activeMediaIndex === targetIndex;
+                      return (
+                        <button
+                          key={img.src}
+                          type="button"
+                          onClick={() => {
+                            playClick?.();
+                            setActiveMediaIndex(targetIndex);
+                          }}
+                          className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-mono border transition-all ${
+                            isSelected
+                              ? 'bg-cyber-cyan/20 border-cyber-cyan text-cyber-cyan'
+                              : 'bg-midnight-900 border-white/10 text-slate-300 hover:border-white/30'
+                          }`}
+                        >
+                          <img
+                            src={img.src}
+                            alt={`Hardware view ${idx + 1}`}
+                            className="w-7 h-7 rounded-md object-cover border border-white/10"
+                          />
+                          <span>Photo {idx + 1}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Overview */}
             <div>
               <h4 className="text-xs sm:text-sm uppercase font-mono tracking-widest text-cyber-cyan mb-2.5 flex items-center gap-2">

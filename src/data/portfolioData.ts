@@ -178,6 +178,25 @@ export const projectsData: Project[] = [
     hasGithub: true,
     githubUrl: "https://github.com/dishasatam",
     hasLiveDemo: false,
+    demoMedia: {
+      videoUrl: `${cleanBase}videos/iot-water-demo.mp4`,
+      videoPoster: `${cleanBase}images/iot-water/full-setup.jpg`,
+      videoCaption: "Live hardware demonstration (muted) showing ultrasonic water-level sensing, Arduino UNO processing, buzzer alert, and 16x2 LCD percentage display.",
+      images: [
+        {
+          src: `${cleanBase}images/iot-water/lcd-reading.jpg`,
+          caption: "16x2 LCD Module displaying real-time Water Level: 70% with bar graph and Arduino UNO controller."
+        },
+        {
+          src: `${cleanBase}images/iot-water/full-setup.jpg`,
+          caption: "Complete IoT bench setup: ultrasonic sensor mounted on water container, breadboard wiring, battery pack, buzzer, and live LCD feedback."
+        },
+        {
+          src: `${cleanBase}images/iot-water/top-view.jpg`,
+          caption: "Top-down circuit layout connecting HC-SR04 ultrasonic sensor, buzzer, 16x2 LCD, and Arduino UNO."
+        }
+      ]
+    }
   },
   {
     id: "swargatil-konkan",
