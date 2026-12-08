@@ -133,7 +133,8 @@ export const projectsData: Project[] = [
     accentColor: "#EC4899",
     hasGithub: true,
     githubUrl: "https://github.com/dishasatam/Ranaraghini",
-    hasLiveDemo: false,
+    hasLiveDemo: true,
+    liveUrl: "https://dishasatam.github.io/Ranaraghini/",
   },
   {
     id: "blood-mitra",
@@ -257,7 +258,8 @@ export const projectsData: Project[] = [
     accentColor: "#0EA5E9",
     hasGithub: true,
     githubUrl: "https://github.com/dishasatam/KonkanSagarSuraksha",
-    hasLiveDemo: false,
+    hasLiveDemo: true,
+    liveUrl: "https://dishasatam.github.io/KonkanSagarSuraksha/",
   }
 ];
 
