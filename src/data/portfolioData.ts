@@ -24,7 +24,7 @@ export const personalInfo = {
   github: "https://github.com/dishasatam",
   resumePath: `${cleanBase}files/Disha_Satam_Resume.pdf`,
   photoPath: `${cleanBase}images/disha-satam.png`,
-  availability: "Final-Year MCA Student • Seeking a 6-Month Internship",
+  availability: "Final-Year MCA Student • Seeking 6-Month Internship (Jan – Jun 2027)",
   stats: [
     { label: "Independent Projects", value: "6", suffix: "+", desc: "End-to-end built & deployed" },
     { label: "Master of Computer App.", value: "MCA", suffix: "", desc: "2025–2027 • CGPA 8.07" },
@@ -37,22 +37,23 @@ export const skillsData: SkillItem[] = [
   // Frontend
   { name: "HTML5", category: "frontend", featured: true },
   { name: "CSS3", category: "frontend", featured: true },
-  { name: "JavaScript", category: "frontend", featured: true },
+  { name: "JavaScript (Basic)", category: "frontend", featured: true },
   { name: "UI/UX Design", category: "frontend", featured: true },
   { name: "Responsive Design", category: "frontend" },
   
   // Backend & Mobile
   { name: "Java", category: "backend", featured: true },
-  { name: "Flutter & Dart", category: "backend", featured: true },
+  { name: "Flutter & Dart (Basic)", category: "backend", featured: true },
   { name: "Android SDK", category: "backend", featured: true },
   { name: "PHP", category: "backend", featured: true },
   { name: "C#", category: "backend", featured: true },
   { name: "ASP.NET", category: "backend", featured: true },
   { name: ".NET MAUI", category: "backend", featured: true },
-  { name: "Python & C", category: "backend", featured: true },
+  { name: "Python", category: "backend", featured: true },
   { name: "RESTful APIs", category: "backend" },
 
   // Database
+  { name: "SQL", category: "database", featured: true },
   { name: "MySQL", category: "database", featured: true },
   { name: "SQLite", category: "database", featured: true },
   { name: "Relational Database Design", category: "database" },
@@ -60,7 +61,7 @@ export const skillsData: SkillItem[] = [
   // Cloud & AI
   { name: "Machine Learning", category: "cloud_ai", featured: true },
   { name: "Scikit-learn & CatBoost", category: "cloud_ai", featured: true },
-  { name: "XGBoost, Pandas & NumPy", category: "cloud_ai", featured: true },
+  { name: "XGBoost", category: "cloud_ai", featured: true },
   { name: "AWS (Cloud Deployment)", category: "cloud_ai", featured: true },
   { name: "Generative AI", category: "cloud_ai", featured: true },
   { name: "Prompt Engineering", category: "cloud_ai", featured: true },
@@ -72,7 +73,6 @@ export const skillsData: SkillItem[] = [
   { name: "Visual Studio", category: "tools", featured: true },
   { name: "Git", category: "tools", featured: true },
   { name: "GitHub", category: "tools", featured: true },
-  { name: "Docker", category: "tools", featured: true },
   { name: "Eclipse", category: "tools" },
 ];
 

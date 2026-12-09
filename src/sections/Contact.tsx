@@ -155,7 +155,7 @@ export const Contact: React.FC<ContactProps> = ({ playHover, playClick, playSucc
             Seeking a 6-Month Internship? <span className="text-gradient-cyan-violet">I Would Love to Connect.</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mt-3 font-normal leading-relaxed">
-            As a final-year MCA student, I am sincerely looking for a 6-month internship opportunity to apply my full-stack, mobile, and AI skills, learn from experienced teams, and contribute meaningfully. Please feel free to reach out anytime.
+            As a final-year MCA student, I am sincerely looking for a 6-month software development internship (Jan 2027 – Jun 2027) to apply my full-stack, mobile, and AI skills, learn from experienced teams, and contribute meaningfully. Please feel free to reach out anytime.
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-cyber-cyan to-electric-violet rounded-full mt-4" />
         </div>
