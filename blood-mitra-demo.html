@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Mitra — Live App UI Demo | Disha Satam</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #040711;
+        --panel: rgba(11, 19, 38, 0.85);
+        --panel-deep: #070c18;
+        --border: rgba(255, 255, 255, 0.1);
+        --cyan: #00f5ff;
+        --rose: #f43f5e;
+        --emerald: #10b981;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(244, 63, 94, 0.16), transparent 45%),
+          radial-gradient(circle at 85% 20%, rgba(0, 245, 255, 0.12), transparent 40%),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 24px 18px 64px;
+      }
+
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 245, 255, 0.35);
+        background: rgba(0, 245, 255, 0.08);
+        color: var(--cyan);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: 'JetBrains Mono', monospace;
+        transition: all 0.2s ease;
+      }
+
+      .back-btn:hover {
+        background: var(--cyan);
+        color: #040711;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: #6ee7b7;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--emerald);
+        box-shadow: 0 0 10px var(--emerald);
+      }
+
+      .hero {
+        margin-bottom: 28px;
+      }
+
+      .eyebrow {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #fda4af;
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #fb7185 0%, #00f5ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        max-width: 780px;
+        font-size: 16px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .tag {
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: var(--panel-deep);
+        border: 1px solid var(--border);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: 1.1fr 0.9fr;
+          align-items: start;
+        }
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 20px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .card-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+      }
+
+      .mute-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        color: #cbd5e1;
+      }
+
+      .video-wrap {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #000;
+        border: 1px solid rgba(244, 63, 94, 0.35);
+        display: flex;
+        justify-content: center;
+      }
+
+      video {
+        width: 100%;
+        max-height: 560px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .caption {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #cbd5e1;
+      }
+
+      .feature-list {
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+
+      .feature-item {
+        background: var(--panel-deep);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+
+      .feature-item strong {
+        display: block;
+        color: #fff;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+
+      .feature-item span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="topbar">
+        <a class="back-btn" href="./#projects">&larr; Back to Portfolio</a>
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>BLOOD MITRA LIVE UI DEMO</span>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="eyebrow">Project 03 &bull; Healthcare UI/UX Prototype</div>
+        <h1>
+          Blood Mitra <span class="gradient-text">Donor &amp; Request Network</span>
+        </h1>
+        <p class="subtitle">
+          A high-urgency healthcare UI/UX prototype designed to connect blood donors and emergency requesters quickly through structured blood-group matching, donor availability, and low-friction mobile navigation.
+        </p>
+        <div class="tags">
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Mobile Prototype</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">App Flow Video Demonstration</span>
+            <span class="mute-badge">Sound Muted</span>
+          </div>
+          <div class="video-wrap">
+            <video
+              id="demoVideo"
+              src="./videos/blood-mitra-demo.mp4"
+              poster="./images/blood-mitra-poster.jpg"
+              controls
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <p class="caption">
+            Interactive Blood Mitra prototype walkthrough demonstrating user login, blood-group selection, donor search, and emergency blood request workflows.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Engineered UX Flows</span>
+            <span class="mute-badge">Save Lives, Donate Blood</span>
+          </div>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <strong>Fast Onboarding &amp; Login</strong>
+              <span>Clean mobile authentication screen with Email/Mobile sign-in and quick new-user registration.</span>
+            </li>
+            <li class="feature-item">
+              <strong>Structured Blood-Group Indexing</strong>
+              <span>Instant selection across A+, A-, B+, B-, AB+, AB-, O+, and O- donor registries.</span>
+            </li>
+            <li class="feature-item">
+              <strong>Emergency Request Dispatch</strong>
+              <span>Focused, low-clutter request flow enabling families and hospitals to locate nearby compatible donors in seconds.</span>
+            </li>
+            <li class="feature-item">
+              <strong>High-Contrast Accessible Hierarchy</strong>
+              <span>Designed specifically around emergency readability so critical actions remain clear under pressure.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const video = document.getElementById('demoVideo');
+      if (video) {
+        video.muted = true;
+        video.volume = 0;
+        video.addEventListener('volumechange', () => {
+          video.muted = true;
+          video.volume = 0;
+        });
+      }
+    </script>
+  </body>
+</html>

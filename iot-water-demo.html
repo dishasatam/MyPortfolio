@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Water Waste Detection — Live IoT Demo | Disha Satam</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #040711;
+        --panel: rgba(11, 19, 38, 0.85);
+        --panel-deep: #070c18;
+        --border: rgba(255, 255, 255, 0.1);
+        --cyan: #00f5ff;
+        --violet: #8b5cf6;
+        --emerald: #10b981;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(139, 92, 246, 0.16), transparent 45%),
+          radial-gradient(circle at 85% 20%, rgba(0, 245, 255, 0.14), transparent 40%),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 18px 64px;
+      }
+
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 245, 255, 0.35);
+        background: rgba(0, 245, 255, 0.08);
+        color: var(--cyan);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: 'JetBrains Mono', monospace;
+        transition: all 0.2s ease;
+      }
+
+      .back-btn:hover {
+        background: var(--cyan);
+        color: #040711;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: #6ee7b7;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--emerald);
+        box-shadow: 0 0 10px var(--emerald);
+      }
+
+      .hero {
+        margin-bottom: 28px;
+      }
+
+      .eyebrow {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #00f5ff 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        max-width: 780px;
+        font-size: 16px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .tag {
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: var(--panel-deep);
+        border: 1px solid var(--border);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: 1.15fr 0.85fr;
+          align-items: start;
+        }
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 20px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .card-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+      }
+
+      .mute-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        color: #cbd5e1;
+      }
+
+      .video-wrap {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #000;
+        border: 1px solid rgba(0, 245, 255, 0.25);
+        display: flex;
+        justify-content: center;
+      }
+
+      video {
+        width: 100%;
+        max-height: 540px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .caption {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #cbd5e1;
+      }
+
+      .specs {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .spec-item {
+        background: var(--panel-deep);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+
+      .spec-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: block;
+      }
+
+      .spec-val {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .gallery-stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .photo-card {
+        background: var(--panel-deep);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+        cursor: pointer;
+      }
+
+      .photo-card:hover {
+        border-color: rgba(0, 245, 255, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-caption {
+        padding: 10px 14px;
+        font-size: 13px;
+        color: #cbd5e1;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 7, 17, 0.92);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 50;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox-inner {
+        max-width: 920px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .lightbox-inner img {
+        max-width: 100%;
+        max-height: 80vh;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 245, 255, 0.35);
+      }
+
+      .lightbox-caption {
+        margin-top: 12px;
+        color: #e2e8f0;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="topbar">
+        <a class="back-btn" href="./#projects">&larr; Back to Portfolio</a>
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>IOT HARDWARE LIVE DEMO</span>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="eyebrow">Project 04 &bull; IoT / Embedded Systems</div>
+        <h1>
+          Smart Water Waste <span class="gradient-text">Detection System</span>
+        </h1>
+        <p class="subtitle">
+          An IoT-based water monitoring and overflow prevention system built with Arduino UNO, an ultrasonic distance sensor, acoustic buzzer alerts, and a real-time 16x2 LCD percentage display.
+        </p>
+        <div class="tags">
+          <span class="tag">Arduino UNO</span>
+          <span class="tag">HC-SR04 Ultrasonic Sensor</span>
+          <span class="tag">16x2 JHD162A LCD</span>
+          <span class="tag">Buzzer Alert</span>
+          <span class="tag">Embedded C</span>
+        </div>
+      </section>
+
+      <div class="grid">
+        <!-- Video Column -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Live Video Demonstration</span>
+            <span class="mute-badge">Sound Muted</span>
+          </div>
+          <div class="video-wrap">
+            <video
+              id="demoVideo"
+              src="./videos/iot-water-demo.mp4"
+              poster="./images/iot-water/full-setup.jpg"
+              controls
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <p class="caption">
+            Live bench test showing real-time water level measurement via the ultrasonic sensor, processed on Arduino UNO and displayed as live percentage bars on the 16x2 LCD.
+          </p>
+
+          <div class="specs">
+            <div class="spec-item">
+              <span class="spec-label">Microcontroller</span>
+              <span class="spec-val">Arduino UNO (ATmega328P)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Sensor Module</span>
+              <span class="spec-val">Ultrasonic Distance Sensor</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Display Output</span>
+              <span class="spec-val">16x2 LCD (Water Level %)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Alert Mechanism</span>
+              <span class="spec-val">Buzzer Overflow Alarm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware Photos Column -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Hardware Prototype Photos</span>
+            <span class="mute-badge">Click photo to zoom</span>
+          </div>
+          <div class="gallery-stack">
+            <div
+              class="photo-card"
+              onclick="openLightbox('./images/iot-water/lcd-reading.jpg', '16x2 LCD Module displaying live Water Level: 70% with progress bar and Arduino UNO controller.')"
+            >
+              <img src="./images/iot-water/lcd-reading.jpg" alt="16x2 LCD showing Water Level 70%" />
+              <div class="photo-caption">
+                16x2 LCD Module displaying live <strong>Water Level: 70%</strong> with bar graph and Arduino UNO.
+              </div>
+            </div>
+
+            <div
+              class="photo-card"
+              onclick="openLightbox('./images/iot-water/full-setup.jpg', 'Complete IoT prototype with ultrasonic sensor mounted on container, breadboard wiring, battery pack, buzzer, and LCD.')"
+            >
+              <img src="./images/iot-water/full-setup.jpg" alt="Complete IoT water level setup" />
+              <div class="photo-caption">
+                Full prototype setup with ultrasonic sensor mounted on water container, battery pack, buzzer, and LCD.
+              </div>
+            </div>
+
+            <div
+              class="photo-card"
+              onclick="openLightbox('./images/iot-water/top-view.jpg', 'Top-down hardware circuit layout connecting ultrasonic sensor, buzzer, LCD display, and Arduino UNO.')"
+            >
+              <img src="./images/iot-water/top-view.jpg" alt="Top view of IoT hardware circuit" />
+              <div class="photo-caption">
+                Top-down circuit layout showing breadboard jumper connections, dual battery supply, and sensor mount.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+      <div class="lightbox-inner">
+        <img id="lightboxImg" src="" alt="Expanded hardware photo" />
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <script>
+      const video = document.getElementById('demoVideo');
+      if (video) {
+        video.muted = true;
+        video.volume = 0;
+        video.addEventListener('volumechange', () => {
+          video.muted = true;
+          video.volume = 0;
+        });
+      }
+
+      function openLightbox(src, caption) {
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightboxCaption').textContent = caption;
+        document.getElementById('lightbox').classList.add('open');
+      }
+
+      function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    </script>
+  </body>
+</html>
